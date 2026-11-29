@@ -6,6 +6,9 @@ import { premiumEase } from "@/lib/motion";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "https://qr.mydigimenu.com/9f518a11-b937-484c-a019-0d326dc0e484", label: "Our Menu" },
+  // Each outlet one click from every page (D-28).
+  { href: "/locations/jayanagar/", label: "Jayanagar" },
+  { href: "/locations/koramangala/", label: "Koramangala" },
   { href: "/gallery", label: "Gallery" },
   { href: "/press", label: "Press" },
   { href: "/contact", label: "Contact" },

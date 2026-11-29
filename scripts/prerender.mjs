@@ -62,7 +62,10 @@ function page(urlPath, { title, description, image, jsonLd, body, noindex = fals
   // The shell carries the homepage's structured data (both outlets + brand); a page keeps only its own.
   html = html.replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/g, "");
   html = html.replace("</head>", `${noindex ? '<meta name="robots" content="noindex, follow" />' : ""}${[jsonLd].flat().filter(Boolean).map(ld).join("")}</head>`);
-  html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  // The plain-HTML copy is for crawlers that don't run JavaScript. For people (JS on) it would flash unstyled
+  // before React draws the page, so a head script marks <html class="js"> first and CSS hides the copy.
+  html = html.replace("</head>", `<script>document.documentElement.classList.add("js")</script><style>.js [data-prerender]{display:none}</style></head>`);
+  html = html.replace('<div id="root"></div>', `<div id="root"><div data-prerender>${body}</div></div>`);
   const dir = path.join(DIST, ...urlPath.split("/").filter(Boolean));
   mkdirSync(dir, { recursive: true });
   writeFileSync(path.join(dir, "index.html"), html);

@@ -6,6 +6,8 @@ import { premiumEase, staggerContainer, staggerItem } from "@/lib/motion";
 const navLinks = [
   { href: "/menu", label: "Our Menu" },
   { href: "/#philosophy", label: "Our Philosophy" },
+  { href: "/locations/jayanagar/", label: "MOAI Jayanagar" },
+  { href: "/locations/koramangala/", label: "MOAI Koramangala" },
   { href: "/gallery", label: "Gallery" },
   { href: "/press", label: "Press" },
   { href: "/contact", label: "Contact" },

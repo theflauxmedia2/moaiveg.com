@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { premiumEase, staggerContainer, staggerItem } from "@/lib/motion";
+import { posts } from "@/lib/blogFiles";
 
 const navLinks = [
   { href: "/menu", label: "Our Menu" },
@@ -11,6 +12,8 @@ const navLinks = [
   { href: "/gallery", label: "Gallery" },
   { href: "/press", label: "Press" },
   { href: "/contact", label: "Contact" },
+  // "Journal" appears automatically once the first post exists (decided 2026-11-29).
+  ...(posts.length ? [{ href: "/blog/", label: "Journal" }] : []),
 ];
 
 const MobileNav = () => {

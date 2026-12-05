@@ -9,6 +9,7 @@ import NotFound from "@/pages/NotFound";
 import { blurUp, staggerContainer } from "@/lib/motion";
 import { outlets, outletJsonLd, outletUrl, otherOutlet, type Outlet } from "@/lib/outlets";
 import { postsFor, postUrl } from "@/lib/blogFiles";
+import { formatDate } from "@/lib/outletCore.js";
 
 // One page for every MOAI outlet (D-28). All copy and facts come from src/data/outlets.json, so the two pages
 // differ by real details, never by a swapped name. Mood: "day" = light, sunlit hero; "night" = forest-dark hero.
@@ -204,8 +205,9 @@ const OutletPage = () => {
               {posts.slice(0, 3).map((p) => (
                 <li key={p.slug}>
                   <Link to={postUrl(p)} className="group block">
-                    <img src={p.image} alt={p.imageAlt} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-2xl object-cover" />
-                    <h3 className="mt-4 text-xl font-semibold text-primary group-hover:underline group-hover:underline-offset-4">{p.title}</h3>
+                    <img src={p.image} alt={p.imageAlt} width={600} height={400} loading="lazy" decoding="async" className="aspect-[3/2] w-full rounded-2xl object-cover" />
+                    <time dateTime={p.datePublished} className="mt-4 block text-sm text-muted-foreground">{formatDate(p.datePublished)}</time>
+                    <h3 className="mt-1 text-xl font-semibold text-primary group-hover:underline group-hover:underline-offset-4">{p.title}</h3>
                     <p className="mt-2 text-muted-foreground">{p.description}</p>
                   </Link>
                 </li>

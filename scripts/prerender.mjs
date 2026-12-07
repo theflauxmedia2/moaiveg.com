@@ -13,7 +13,8 @@ const DIST = "dist";
 const POSTS = "content/blog";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const isText = (v) => typeof v === "string" && v.trim() !== "";
-const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
+// data-prerendered: SEOHead removes these once React writes the same data (else Google reads it twice).
+const ld = (obj) => `<script type="application/ld+json" data-prerendered>${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
 const { _note, ...outlets } = JSON.parse(readFileSync("src/data/outlets.json", "utf8"));
 for (const [key, o] of Object.entries(outlets)) {

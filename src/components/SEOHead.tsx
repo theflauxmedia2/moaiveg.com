@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 
 type BreadcrumbItem = {
@@ -50,6 +51,13 @@ const SEOHead = ({
     ...(breadcrumbJsonLd ? [breadcrumbJsonLd] : []),
     ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
   ];
+
+  // The prerendered page carries the same structured data for crawlers without JavaScript; drop that copy
+  // once this one is in the head, so each block appears once.
+  const hasJsonLd = jsonLdArray.length > 0;
+  useEffect(() => {
+    if (hasJsonLd) document.querySelectorAll('script[type="application/ld+json"][data-prerendered]').forEach((s) => s.remove());
+  }, [hasJsonLd]);
 
   return (
     <Helmet>

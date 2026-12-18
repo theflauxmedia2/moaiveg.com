@@ -32,9 +32,9 @@ const fill = (t, file) => t.replace(/\{\{(\w+)\}\}/g, (_, n) => {
   return facts[n];
 });
 
-// D-55: bare web addresses become links, and a section may carry one button (https only). Same rules as BlogBits.tsx.
+// D-55: bare web addresses become links, and a section may carry buttons (https only). Same rules as BlogBits.tsx.
 const linked = (t) => t.split(/(https?:\/\/[^\s<>"]*[^\s<>".,;:!?)\]'])/).map((s, i) => (i % 2 ? `<a href="${esc(s)}">${esc(s)}</a>` : esc(s))).join("");
-const button = (b) => (b?.url?.startsWith("https://") ? `<p><a href="${esc(b.url)}">${esc(b.label)}</a></p>` : "");
+const buttons = (list = []) => list.filter((b) => b.url?.startsWith("https://")).map((b) => `<p><a href="${esc(b.url)}">${esc(b.label)}</a></p>`).join("");
 
 function loadPost(file) {
   const p = JSON.parse(readFileSync(path.join(POSTS, file), "utf8"));
@@ -45,7 +45,7 @@ function loadPost(file) {
   if (!Array.isArray(p.keywords) || !Array.isArray(p.sections) || !p.sections.length) throw new Error(`${file}: needs keywords[] and sections[]`);
   for (const s of p.sections) if (!isText(s.heading) || !Array.isArray(s.paragraphs)) throw new Error(`${file}: every section needs a heading and paragraphs[]`);
   return { ...p, title: fill(p.title, file), description: fill(p.description, file),
-    sections: p.sections.map((s) => ({ heading: fill(s.heading, file), paragraphs: s.paragraphs.map((t) => fill(t, file)), list: s.list?.map((t) => fill(t, file)), button: s.button })) };
+    sections: p.sections.map((s) => ({ heading: fill(s.heading, file), paragraphs: s.paragraphs.map((t) => fill(t, file)), list: s.list?.map((t) => fill(t, file)), buttons: s.buttons })) };
 }
 const posts = existsSync(POSTS) ? readdirSync(POSTS).filter((f) => f.endsWith(".json") && !f.startsWith("_")).map(loadPost) : [];
 const postPath = (p) => (p.outlet ? `/locations/${p.outlet}/blog/${p.slug}/` : `/blog/${p.slug}/`);
@@ -98,7 +98,7 @@ for (const p of posts) {
   const url = `${SITE}${postPath(p)}`;
   const body = `<main><article><h1>${esc(p.title)}</h1><p><time datetime="${p.datePublished}">${formatDate(p.datePublished)}</time>${o ? ` · <a href="/locations/${o.slug}/">${esc(o.name)}</a>` : ""}</p>` +
     `<img src="${esc(p.image)}" alt="${esc(p.imageAlt)}">` +
-    p.sections.map((s) => `<h2>${esc(s.heading)}</h2>${s.paragraphs.map((t) => `<p>${linked(t)}</p>`).join("")}${s.list ? `<ul>${s.list.map((t) => `<li>${linked(t)}</li>`).join("")}</ul>` : ""}${button(s.button)}`).join("") +
+    p.sections.map((s) => `<h2>${esc(s.heading)}</h2>${s.paragraphs.map((t) => `<p>${linked(t)}</p>`).join("")}${s.list ? `<ul>${s.list.map((t) => `<li>${linked(t)}</li>`).join("")}</ul>` : ""}${buttons(s.buttons)}`).join("") +
     `</article></main>`;
   page(postPath(p), { title: `${p.title} | MOAI${o ? ` ${o.area}` : ""}`, description: p.description, image: p.image, body, jsonLd: {
     "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.datePublished,

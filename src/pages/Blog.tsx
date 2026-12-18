@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { BlogButton, Linked } from "@/components/BlogBits";
+import { BlogButtons, Linked } from "@/components/BlogBits";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Credits from "@/components/Credits";
@@ -116,11 +116,11 @@ export const BlogPost = () => {
                 <h2 className="text-3xl font-semibold leading-snug text-primary">{s.heading}</h2>
                 {s.paragraphs.map((t) => <p key={t} className="mt-4 text-lg leading-relaxed text-foreground/90"><Linked text={t} /></p>)}
                 {s.list && <ul className="mt-4 list-disc space-y-2 pl-6 text-lg leading-relaxed text-foreground/90 marker:text-primary">{s.list.map((t) => <li key={t}><Linked text={t} /></li>)}</ul>}
-                <BlogButton button={s.button} />
+                <BlogButtons buttons={s.buttons} />
               </section>
             ))}
             {/* The last section may already end with a booking button (D-55): don't show two in a row. */}
-            {outlet && !post.sections.slice(-1).some((s) => s.button?.url.includes("reservego.co")) && (
+            {outlet && !post.sections.slice(-1).some((s) => s.buttons?.some((b) => b.url.includes("reservego.co"))) && (
               <p className="mt-14">
                 <a href={outlet.booking} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full bg-[#80664d] px-7 py-3.5 font-medium text-white hover:bg-[#735c45] transition-transform duration-150 ease-out active:scale-[0.97]">
                   Reserve a table at {outlet.name}

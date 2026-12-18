@@ -13,7 +13,7 @@ Copy an existing post and change:
 - `image` (a file under `public/`, e.g. `/food/3.jpg`) and `imageAlt`.
 - `keywords` — a list of phrases.
 - `sections` — each `{ "heading": "…", "paragraphs": ["…"], "list": ["…"] }` (`list` optional).
-  A section may also have `"button": { "label": "Book a table", "url": "https://…" }` (https only), shown under its text.
+  A section may also have `"buttons": [{ "label": "Book a table", "url": "https://…" }]` (https only), shown side by side under its text.
   Bare web addresses in the text become links.
 
 Optional: `"outlet": "jayanagar"` or `"koramangala"` (an outlet post; must be about that outlet, never a name-swapped copy of another post) and `author`.

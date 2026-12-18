@@ -4,7 +4,7 @@
 import data from "@/data/outlets.json";
 import { factsFrom } from "./outletCore.js";
 
-export type Section = { heading: string; paragraphs: string[]; list?: string[] };
+export type Section = { heading: string; paragraphs: string[]; list?: string[]; button?: { label: string; url: string } };
 export type Post = {
   slug: string; title: string; description: string; datePublished: string; image: string; imageAlt: string;
   keywords: string[]; sections: Section[]; outlet?: string; author?: string;
@@ -21,7 +21,7 @@ export const posts: Post[] = Object.values(files)
     ...p,
     title: fill(p.title),
     description: fill(p.description),
-    sections: p.sections.map((s) => ({ heading: fill(s.heading), paragraphs: s.paragraphs.map(fill), list: s.list?.map(fill) })),
+    sections: p.sections.map((s) => ({ heading: fill(s.heading), paragraphs: s.paragraphs.map(fill), list: s.list?.map(fill), button: s.button })),
   }))
   .sort((a, b) => b.datePublished.localeCompare(a.datePublished) || a.title.localeCompare(b.title));
 
